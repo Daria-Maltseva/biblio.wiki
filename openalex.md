@@ -63,7 +63,7 @@ OpenAlex2PajekUni(Q,name="MOM_uni")
 I had to ask Vlado about this issues with one source. 
 
 ## 2nd try: using OpenAlexSources function  
-Here I insert some links with the comments and special functions provided by Vladimir Batagelj. According to Vlado, the simplest solution was to program a special function that creates the set of relevant works W and afterward apply the procedure `OpenAlex2PajekAll`. All the comments can be found at [OpenAlex GitHub page](https://github.com/bavla/OpenAlex/blob/main/code/test/jour.md).      
+Here I insert some links with the comments and special functions provided by Vladimir Batagelj. According to Vlado, the simplest solution was to program a special function that creates the set of relevant works W and afterward apply the procedure `OpenAlex2PajekAll`. All the comments can be found at [OpenAlex GitHub page [Journals](https://github.com/bavla/OpenAlex/blob/main/code/test/jour.md).      
 
 The programming of the function `OpenAlexSources` resulted into two functions [OpenAlexSources](https://github.com/bavla/OpenAlex/blob/main/code/test/OpenAlexSources.md) and [unitsInfo](https://github.com/bavla/OpenAlex/blob/main/code/test/unitsInfo.md). 
 
