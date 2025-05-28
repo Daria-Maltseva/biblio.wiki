@@ -172,15 +172,14 @@ I also created 6 clusters, and obtained the following picture:
 
 6. Renaming the nodes 
 In the data above, we have IDs of nodes, so the question was how to create the file with the extension .dat, which is then used by unitsInfo function. I asked Vlado about it. I got the following suggestions: 
+
+1) In Pajek labels can be changed using the command
 ```
-In Pajek labels can be changed using the command
   Network/Create new network/Transform/Add/Vertex labels
-often it is useful to first use the option Default and later on the results From files. It is a bit tricky.
 ```
-and 
-```
-The other way is to save the result network on file. Afterward cut out from the NET file the labels of the result's nodes and using
-https://github.com/bavla/OpenAlex/blob/main/code/test/unitsInfo.md 
-get the corresponding long names (display_name). In most cases, these are too long. Make them shorter. Replace labels in the result's NET file with them (using block mode in Textpad - selected in Configure). Read it back into Pajek.
-```
+As Vlado have written, `often it is useful to first use the option Default and later on the results From files. It is a bit tricky.`    
+
+2) The other way is to save the result network on file. Afterward cut out from the NET file the labels of the result's nodes and using the [unitsInfo](https://github.com/bavla/OpenAlex/blob/main/code/test/unitsInfo.md) function get the corresponding long names (display_name).      
+In most cases, these are too long. Make them shorter. Replace labels in the result's NET file with them (using block mode in Textpad - selected in Configure). Read it back into Pajek.     
+
  
