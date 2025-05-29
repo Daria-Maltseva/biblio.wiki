@@ -334,7 +334,6 @@ Partition info:
 The codes are: 
 ```
 RU | 1
--- | --
 US | 2
 NL | 3
 GB | 4
