@@ -255,7 +255,7 @@ head(IN)
 Anyway, I have results in a `SourcesJJ.csv` file.          
 Open csv file, import data into different columns, select the column with the title, copy to another page, add `""`to the labels, and copy them to the `net.` file (in TextPad, using Block select mode). I also saved the titles as `txt` file (`JJ_originaltitles.txt`). And then, in the `JJ100_ln.net` file, I shortened the names, and also translated all Russian titles into English one (as in matrix format it is not possible to show Cyrillic). Saved the network file as `JJ100_ln_Labels.net`.     
 
-## Results of BM 
+### Results of BM 
 
 Opened in Pajek again, and for visualization in a matrix format again added constant (because I was working with `JJln` network).      
 The obtained matrix is the following:      
