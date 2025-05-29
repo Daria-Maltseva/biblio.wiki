@@ -263,7 +263,114 @@ The obtained matrix is the following:
 To be able to better see the journals, we can also use the file `sourcesJJ` and the following matrix: 
 ![JJ_matrix](https://github.com/user-attachments/assets/c995004d-b9d0-4995-be74-a04fa7a6fed2)
  
-## Other analysis 
+## Line cut analysis 
+For the analysis, I'm taking the 
+* Network `JJ100titles.net` with not-normalized values (where I also changed the titles as in the ln-file). 
+* Vector of weighted degree `JJ100_wDeg.vec`
+* Partition of the country `JJcountry.clu` (from `csv` file)
+
+Network info: 
+```
+Number of vertices (n): 139
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Number of lines with value=1           1549              0
+Number of lines with value#1           1605              0
+----------------------------------------------------------
+Total number of lines                  3154              0
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+
+Density1 [loops allowed]    = 0.16324207
+Density2 [no loops allowed] = 0.16442498
+Average Degree = 45.38129496
+```
+
+Vector info: 
+```
+      Rank    Vertex                       Value   Id
+--------------------------------------------------------
+         1         7                  15756.0000   Monitoring obshestvennogo mnenia
+         2        17                   1143.0000   Choice Reviews Online
+         3        71                   1132.0000   American Sociological Review
+         4        57                   1014.0000   J of Economic Sociology
+         5        56                    868.0000   American J of Sociology
+         6        46                    785.0000   Annual Review of Sociology
+         7        43                    707.0000   Routledge eBooks
+         8        10                    685.0000   J of Personality and Social Psychology
+         9        12                    605.0000   Psychological Bulletin
+        10         9                    589.0000   Springer eBooks
+        11        36                    555.0000   Science
+        12        25                    523.0000   PLoS ONE
+        13        14                    499.0000   Contemporary Sociology A J of Reviews
+        14         2                    481.0000   Social Indicators Research
+        15        11                    461.0000   Oxford University Press eBooks
+        16        31                    422.0000   SSRN Electronic Journal
+        17        47                    405.0000   New Media & Society
+        18       111                    404.0000   J of Marriage and Family
+        19        72                    402.0000   European Sociological Review
+        20        86                    394.0000   Population and Development Review
+--------------------------------------------------------
+Sum (all values):                     49425.0000 
+```
+
+Partition info: 
+```
+   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+         1        20   14.3885        20   14.3885 Monitoring obshestvennogo mnenia
+         2        59   42.4460        79   56.8345 PubMed
+         3        12    8.6331        91   65.4676 Social Indicators Research
+         4        36   25.8993       127   91.3669 Personality and Individual Differences
+         5         1    0.7194       128   92.0863 Frontiers in Psychology
+         6         2    1.4388       130   93.5252 J of Medical Internet Research
+        99         9    6.4748       139  100.0000 Springer eBooks
+ ----------------------------------------------------------------
+       Sum       139  100.0000
+```
+
+Info on line values: 
+```
+         Line Values                                   Frequency       Freq%      CumFreq  CumFreq%
+---------------------------------------------------------------------------------------------------
+ (                       ...                1.0000]         1549     49.1122         1549   49.1122
+ (                1.0000 ...                7.8966]         1296     41.0907         2845   90.2029
+ (                7.8966 ...               14.7931]          145      4.5973         2990   94.8003
+ (               14.7931 ...               21.6897]           57      1.8072         3047   96.6075
+ (               21.6897 ...               28.5862]           37      1.1731         3084   97.7806
+ (               28.5862 ...               35.4828]           13      0.4122         3097   98.1928
+ (               35.4828 ...               42.3793]           11      0.3488         3108   98.5415
+ (               42.3793 ...               49.2759]           14      0.4439         3122   98.9854
+ (               49.2759 ...               56.1724]            8      0.2536         3130   99.2391
+ (               56.1724 ...               63.0690]            3      0.0951         3133   99.3342
+ (               63.0690 ...               69.9655]           10      0.3171         3143   99.6512
+ (               69.9655 ...               76.8621]            1      0.0317         3144   99.6829
+ (               76.8621 ...               83.7586]            1      0.0317         3145   99.7146
+ (               83.7586 ...               90.6552]            2      0.0634         3147   99.7781
+ (               90.6552 ...               97.5517]            1      0.0317         3148   99.8098
+ (               97.5517 ...              104.4483]            1      0.0317         3149   99.8415
+ (              104.4483 ...              111.3448]            0      0.0000         3149   99.8415
+ (              111.3448 ...              118.2414]            2      0.0634         3151   99.9049
+ (              118.2414 ...              125.1379]            0      0.0000         3151   99.9049
+ (              125.1379 ...              132.0345]            0      0.0000         3151   99.9049
+ (              132.0345 ...              138.9310]            0      0.0000         3151   99.9049
+ (              138.9310 ...              145.8276]            0      0.0000         3151   99.9049
+ (              145.8276 ...              152.7241]            0      0.0000         3151   99.9049
+ (              152.7241 ...              159.6207]            1      0.0317         3152   99.9366
+ (              159.6207 ...              166.5172]            1      0.0317         3153   99.9683
+ (              166.5172 ...              173.4138]            0      0.0000         3153   99.9683
+ (              173.4138 ...              180.3103]            0      0.0000         3153   99.9683
+ (              180.3103 ...              187.2069]            0      0.0000         3153   99.9683
+ (              187.2069 ...              194.1035]            0      0.0000         3153   99.9683
+ (              194.1035 ...              201.0000]            1      0.0317         3154  100.0000
+---------------------------------------------------------------------------------------------------
+  Total                                                     3154    100.0000
+```
+I made a line cut at several thresholds, and decided to stop at the level 35. I cut also the partition and vector. Here is the network obtained (showed a hierarchical structure here, bidirected lines were removed to edges). 
+![Pic53](https://github.com/user-attachments/assets/5ffdcaa2-d96f-480d-9033-8700e9ae6991)
 
 
 
