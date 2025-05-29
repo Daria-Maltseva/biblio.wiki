@@ -289,7 +289,7 @@ Density2 [no loops allowed] = 0.16442498
 Average Degree = 45.38129496
 ```
 
-Vector info: 
+Vector info (weighted all degree): 
 ```
       Rank    Vertex                       Value   Id
 --------------------------------------------------------
@@ -382,7 +382,202 @@ Info on line values:
 I made a line cut at several thresholds, and decided to stop at the level 35. I cut also the partition and vector. Here is the network obtained (showed a hierarchical structure here, bidirected lines were removed to edges). 
 ![Pic53](https://github.com/user-attachments/assets/5ffdcaa2-d96f-480d-9033-8700e9ae6991)
 
+## Tops in full network 
+I also decided to have a look at tops according to indegree and outdegree in the original network of 4077 nodes (without loops). 
+```
+Number of vertices (n): 4077
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Number of lines with value=1          18133              0
+Number of lines with value#1           6054              0
+----------------------------------------------------------
+Total number of lines                 24187              0
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
 
+Density1 [loops allowed]    = 0.00145513
+Density2 [no loops allowed] = 0.00145548
+Average Degree = 11.86509688
+```
+**Indegree:** 
+```
+12. Weighted Input Degree of N10 (4077)
+==============================================================================
+Dimension: 4077
+The lowest value:                         0.0000
+The highest value:                     3182.0000
 
+Highest values: 
 
+      Rank    Vertex                       Value   Id
+--------------------------------------------------------
+         1        22                   3182.0000   S4210233660
+         2        49                   1111.0000   S2764375719
+         3       262                    980.0000   S157620343
+         4       184                    754.0000   S122471516
+         5       142                    635.0000   S4306463855
+         6        27                    612.0000   S29984966
+         7        40                    496.0000   S4789869
+         8       121                    494.0000   S3880285
+         9       149                    477.0000   S61274580
+        10        29                    454.0000   S75627607
+        11        26                    322.0000   S4306463937
+        12       369                    301.0000   S32314625
+        13       305                    293.0000   S80146597
+        14       563                    292.0000   S146344
+        15        50                    284.0000   S130611943
+        16       241                    273.0000   S135539873
+        17       756                    260.0000   S107737141
+        18       101                    244.0000   S4210172589
+        19         3                    238.0000   S112952035
+        20       150                    217.0000   S88603889
+--------------------------------------------------------
+Sum (all values):                     44469.0000
+```
+```
+Monitoring   obЕќestvennogo mneniГў: ГЁkonomiДЌeskie i socialnye peremeny
+Choice Reviews Online
+American Sociological Review
+American Journal of Sociology
+Routledge eBooks
+Journal of Personality and Social   Psychology
+Contemporary Sociology A Journal of   Reviews
+Science
+Annual Review of Sociology
+Psychological Bulletin
+Springer eBooks
+Population and Development Review
+American Psychologist
+Journal of Marriage and Family
+Social Forces
+Public Opinion Quarterly
+Journal of Communication
+SSRN Electronic Journal
+Social Indicators Research
+New Media & Society
+```
 
+Outdegree: 
+```
+Weighted Degree
+==============================================================================
+ Time spent:  12:00:00 am
+
+==============================================================================
+13. Weighted Output Degree of N10 (4077)
+==============================================================================
+Dimension: 4077
+The lowest value:                         0.0000
+The highest value:                    12574.0000
+
+Highest values: 
+
+      Rank    Vertex                       Value   Id
+--------------------------------------------------------
+         1        22                  12574.0000   S4210233660
+         2       185                    932.0000   S4210182383
+         3        72                    311.0000   S202381698
+         4       149                    308.0000   S61274580
+         5        28                    275.0000   S4306463708
+         6        26                    267.0000   S4306463937
+         7         3                    243.0000   S112952035
+         8       231                    207.0000   S2737056322
+         9      2451                    207.0000   S4210217000
+        10       372                    201.0000   S184793761
+        11        64                    197.0000   S9692511
+        12       263                    193.0000   S159327246
+        13        95                    188.0000   S4210169680
+        14       150                    188.0000   S88603889
+        15      1182                    183.0000   S4306531871
+        16       960                    179.0000   S4210168428
+        17       191                    179.0000   S4210226328
+        18       101                    178.0000   S4210172589
+        19       431                    168.0000   S4210203947
+        20       528                    166.0000   S2765024263
+--------------------------------------------------------
+Sum (all values):                     44469.0000
+```
+```
+Monitoring   obŝestvennogo mneniâ: èkonomičeskie i socialʹnye peremeny
+Journal of Economic Sociology
+PLoS ONE
+Annual Review of Sociology
+Oxford University Press   eBooks
+Springer eBooks
+Social Indicators Research
+Экономические и социальные перемены факты тенденции прогноз / Economic   and social changes facts trends forecast
+REGIONOLOGY
+Demographic Research
+Frontiers in Psychology
+European Sociological Review
+Полис Политические   исследования
+New Media & Society
+Terra Economicus
+Vysshee Obrazovanie v Rossii = Higher Education in Russia
+Voprosy Obrazovaniya/   Educational Studies Moscow
+SSRN Electronic Journal
+social & labor   researches
+Integration of Education
+```
+I also decided to have a look **how many works we have in journals**. I took `WJ` network and looked at indegree: 
+```
+15. Input Degree of N3 (399549)
+==============================================================================
+Dimension: 399549
+The lowest value:                         0.0000
+The highest value:                     2523.0000
+
+Highest values: 
+
+      Rank    Vertex                       Value   Id
+--------------------------------------------------------
+         1    395494                   2523.0000   S4210233660
+         2    395475                   1227.0000   Sunknown
+         3    395521                    156.0000   S2764375719
+         4    395614                    153.0000   S4306463855
+         5    395734                    125.0000   S157620343
+         6    395498                    120.0000   S4306463937
+         7    395573                    116.0000   S4210172589
+         8    395692                     98.0000   S58059009
+         9    395500                     92.0000   S4306463708
+        10    395512                     88.0000   S4789869
+        11    395656                     73.0000   S122471516
+        12    395803                     67.0000   S4210210864
+        13    395544                     67.0000   S202381698
+        14    395581                     65.0000   S4306463716
+        15    395576                     65.0000   S4306487520
+        16    395663                     64.0000   S4210226328
+        17    395522                     63.0000   S130611943
+        18    395499                     63.0000   S29984966
+        19    395657                     62.0000   S4210182383
+        20    395622                     60.0000   S88603889
+        21    395713                     58.0000   S135539873
+--------------------------------------------------------
+Sum (all values):                     17642.0000
+```
+Titles
+```
+Monitoring obŝestvennogo mneniâ: èkonomičeskie i socialʹnye peremeny
+Choice Reviews Online
+Routledge eBooks
+American Sociological Review
+Springer eBooks
+SSRN Electronic Journal
+Sotsiologicheskie issledovaniya
+Oxford University Press eBooks
+Contemporary Sociology A Journal of Reviews
+American Journal of Sociology
+Sociological Journal
+PLoS ONE
+Palgrave Macmillan UK eBooks
+Federal Center of Theoretical and Applied Sociology of the Russian Academy of Sciences, Moscow, Russian Federation eBooks
+Voprosy Obrazovaniya/ Educational Studies Moscow
+Social Forces
+Journal of Personality and Social Psychology
+Journal of Economic Sociology
+New Media & Society
+Public Opinion Quarterly
+```
