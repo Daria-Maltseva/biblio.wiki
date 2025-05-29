@@ -159,6 +159,8 @@ Determine vector of weighted (all) degrees
 Vector/Make partition/by intervals [100]
 Extract cluster 2 from JciJ' -> JJ100
 ```
+Also save vector of weighted all degrees as `JJ100_wDeg.vec`.
+
 5. Blockmodeling: 
 ```
 Network/Create new network/Transform/Line values/Ln -> JJln
@@ -167,8 +169,12 @@ Operations/Network+Cluster/Dissimilarity/d5 -> D, dendro.eps
 select JJln, File/Network/Export as matrix/EPS/Using permutation
 using Acrobat reader convert EPS files to PDF
 ```
+In JJln, line values are in range [0, 5.30330]     
+
 I also created 6 clusters, and obtained the following picture: 
 ![image](https://github.com/user-attachments/assets/150ecfc4-f84d-40e2-888a-5adeea33f5e9)
+
+
 
 6. Renaming the nodes 
 In the data above, we have IDs of nodes, so the question was how to create the file with the extension .dat, which is then used by unitsInfo function. I asked Vlado about it. I got the following suggestions: 
