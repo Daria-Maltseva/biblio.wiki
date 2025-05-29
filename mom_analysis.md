@@ -201,7 +201,7 @@ We choose this approach. Save the `JJ100_ln.net`. Copy the nodes (like below) in
 "S202734349"  
 ...
 ```
-Then, use the following functions in R: 
+Then, I used the following functions in R: 
 ```
 wdir <- "C:/Users/d_mal/YandexDisk-dmaltseva@hse.ru/MOM_Scopus_Data/MOM_Journals"
 setwd(wdir)
@@ -225,16 +225,41 @@ unitsInfo <- function(IDs=NULL,units="works",select="id",trace=TRUE,cond=""){
   }
   return(W[order(W$id),])
 }
-
+```
+We select our file and the fields that we would like to get: 
+```
 SIDs <- trimws(read.csv("JJsources.dat",head=FALSE)$V1)
+head(SIDs)
 selS <- "id,issn_l,country_code,type,is_oa,cited_by_count,works_count,display_name"
-RS <- unitsInfo(IDs=SIDs,units="sources",select=selS)
-write.csv2(RS,file="sourcesJJ100.csv")
+```
+Then this what we are supposed to do: 
+```
+RS <- unitsInfo(IDs=SIDs,units="sources", select=selS)
 head(RS)
+write.csv2(RS,file="sourcesJJ100.csv")
 ```
-This results with a csv file: 
+But by this approach we get the sources in an alphabetical order.      
+To preserve the order:   
 ```
-> write.csv2(RS,file="sourcesJJ100.csv")
-> head(RS)             id    issn_l country_code        type is_oa cited_by_count works_count 128 S100176667 1751-9020           GB     journal FALSE          41915        1740 29   S10288104 0046-2772           GB     journal FALSE         195625        3703 74   S10591207 0011-3921           US     journal FALSE          53642        2499 134 S106560479 0065-2601           US book series FALSE         203806         755 16  S106822843 0277-9536           GB     journal FALSE        1337113       20525 114 S107737141 0021-9916           US     journal FALSE         253354        5090                                   display_name 128                          Sociology Compass 29       European Journal of Social Psychology 74                           Current Sociology 134 Advances in experimental social psychology 16                   Social Science & Medicine 114                   Journal of Communication
---
+N <- RS[p<-match(SIDs,RS$id),] 
+head(N)
+write.csv2(N,file="sourcesJJ.csv") 
 ```
+At [Vlado's GitHub](https://github.com/bavla/OpenAlex/blob/main/code/test/unitsInfo.md#parameter-order) it is said that the above solution is included in the function `unitsInfo` by introducing an additional parameter `order `with a default value `alpha` returning the alphabetically ordered list; and `value` input for returning the list following the original input list order. I tried this, but got an error: 
+```
+IN <- unitsInfo(IDs=SIDs,units="sources",select=selS,order="input")
+## Error in unitsInfo(IDs = SIDs, units = "sources", select = selS, order = "input") : unused argument (order = "input")
+head(IN)
+```
+Anyway, I have results in a `SourcesOrgJJ.csv` file.          
+Open csv file, import data into different columns, select the column with the title, copy to another page, add `""`to the labels, and copy them to the `net.` file (in TextPad, using Block select mode). I also saved the titles as `txt` file (`JJ_originaltitles.txt`). And then, in the `JJ100_ln.net` file, I shortened the names, and also translated all Russian titles into English one (as in matrix format it is not possible to show Cyrillic). Saved the network file as `JJ100_ln_Labels.net`.     
+Opened in Pajek again, and for visualization in a matrix format again added constant (because I was working with `JJln` network).      
+The obtained matrix is the following:      
+![JJ_matrix_labels](https://github.com/user-attachments/assets/eb88c75e-9315-4467-944c-d6092fa6ad88)
+To be able to better see the journals, we can also use the file `sourcesJJ` and the following matrix: 
+![JJ_matrix](https://github.com/user-attachments/assets/c995004d-b9d0-4995-be74-a04fa7a6fed2)
+ 
+   
+
+
+
