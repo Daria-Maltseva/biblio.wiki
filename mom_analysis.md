@@ -1,6 +1,7 @@
 # Network analysis 
 Let's go through the [procedures](https://github.com/bavla/OpenAlex/blob/main/code/test/first.md#analysis-with-pajek) provided by Vlado.      
-1. Read WJ and Ci networks   
+## Network construction 
+### 1. Read WJ and Ci networks   
 ```
 Info on 2-Mode Network 1. C:\Users\d_mal\YandexDisk-dmaltseva@hse.ru\MOM_Scopus_Data\MOM_Journals\MOMWJ.net [2-Mode] (399549)
 ==============================================================================
@@ -35,7 +36,7 @@ Number of multiple lines            2764274              0
 Density [loops allowed] = 0.00002161
 Average Degree = 17.09244420
 ```
-2. Transform both networks:  
+### 2. Transform both networks:  
 (modified by me)         
 For `MOMCi.net`:      
 ```
@@ -85,14 +86,14 @@ Density [2-Mode] = 0.00001090
 Average Degree = 0.08798921
 ```
 
-3. Creation of network 
+### 3. Creation of network 
 ```
 transpose WJ -> JW
 Ci - 1 mode to 2-mode
 multiply JW * Ci -> JciW
 multiply JciW * WJ -> JciJ
 ```
-4. Transformation     
+### 4. Transformation     
 ```
 Remove loops (journal self citations) from `JciJ -> JciJ'`      
 Determine vector of weighted (all) degrees in JciJ'      
@@ -161,7 +162,7 @@ Extract cluster 2 from JciJ' -> JJ100
 ```
 Also save vector of weighted all degrees as `JJ100_wDeg.vec`.
 
-5. Blockmodeling: 
+## Blockmodeling: 
 ```
 Network/Create new network/Transform/Line values/Ln -> JJln
 Cluster/Create complete cluster
@@ -182,7 +183,7 @@ To remove the green nodes, I can add some constant to the values [1]:
 ```
 Line values - Add constant [1]
 ``` 
-6. Renaming the nodes 
+### Renaming the nodes 
 In the data above, we have IDs of nodes, so the question was how to create the file with the extension .dat, which is then used by unitsInfo function. I asked Vlado about it. I got the following suggestions: 
 
 1) In Pajek labels can be changed using the command
@@ -251,15 +252,20 @@ IN <- unitsInfo(IDs=SIDs,units="sources",select=selS,order="input")
 ## Error in unitsInfo(IDs = SIDs, units = "sources", select = selS, order = "input") : unused argument (order = "input")
 head(IN)
 ```
-Anyway, I have results in a `SourcesOrgJJ.csv` file.          
+Anyway, I have results in a `SourcesJJ.csv` file.          
 Open csv file, import data into different columns, select the column with the title, copy to another page, add `""`to the labels, and copy them to the `net.` file (in TextPad, using Block select mode). I also saved the titles as `txt` file (`JJ_originaltitles.txt`). And then, in the `JJ100_ln.net` file, I shortened the names, and also translated all Russian titles into English one (as in matrix format it is not possible to show Cyrillic). Saved the network file as `JJ100_ln_Labels.net`.     
+
+## Results of BM 
+
 Opened in Pajek again, and for visualization in a matrix format again added constant (because I was working with `JJln` network).      
 The obtained matrix is the following:      
 ![JJ_matrix_labels](https://github.com/user-attachments/assets/eb88c75e-9315-4467-944c-d6092fa6ad88)
 To be able to better see the journals, we can also use the file `sourcesJJ` and the following matrix: 
 ![JJ_matrix](https://github.com/user-attachments/assets/c995004d-b9d0-4995-be74-a04fa7a6fed2)
  
-   
+## Other analysis 
+
+
 
 
 
