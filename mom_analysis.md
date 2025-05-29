@@ -166,16 +166,22 @@ Also save vector of weighted all degrees as `JJ100_wDeg.vec`.
 Network/Create new network/Transform/Line values/Ln -> JJln
 Cluster/Create complete cluster
 Operations/Network+Cluster/Dissimilarity/d5 -> D, dendro.eps
+Close clusters, Hierarchy / Make partition 
 select JJln, File/Network/Export as matrix/EPS/Using permutation
 using Acrobat reader convert EPS files to PDF
 ```
 In JJln, line values are in range [0, 5.30330]     
 
-I also created 6 clusters, and obtained the following picture: 
+I created 6 clusters, and obtained the following picture: 
 ![image](https://github.com/user-attachments/assets/150ecfc4-f84d-40e2-888a-5adeea33f5e9)
-
-
-
+We have the green nodes here, which identify the 0 values (as in ln values we have 0s). To get green cells you need to make the following change in the  before reading the network (or the cells will not appear).  
+```
+Options/Read-Write/Threshold to -99 (or some other negative number smaller than the smallest weight)
+```
+To remove the green nodes, I can add some constant to the values [1]: 
+```
+Line values - Add constant [1]
+``` 
 6. Renaming the nodes 
 In the data above, we have IDs of nodes, so the question was how to create the file with the extension .dat, which is then used by unitsInfo function. I asked Vlado about it. I got the following suggestions: 
 
@@ -188,4 +194,47 @@ As Vlado have written, `often it is useful to first use the option Default and l
 2) The other way is to save the result network on file. Afterward cut out from the NET file the labels of the result's nodes and using the [unitsInfo](https://github.com/bavla/OpenAlex/blob/main/code/test/unitsInfo.md) function get the corresponding long names (display_name).      
 In most cases, these are too long. Make them shorter. Replace labels in the result's NET file with them (using block mode in Textpad - selected in Configure). Read it back into Pajek.     
 
- 
+We choose this approach. Save the `JJ100_ln.net`. Copy the nodes (like below) in a separate `JJsources.dat` file.
+```
+"S4306525036" 
+"S112952035"  
+"S202734349"  
+...
+```
+Then, use the following functions in R: 
+```
+wdir <- "C:/Users/d_mal/YandexDisk-dmaltseva@hse.ru/MOM_Scopus_Data/MOM_Journals"
+setwd(wdir)
+library(httr); library(jsonlite)
+source("https://raw.githubusercontent.com/bavla/OpenAlex/main/code/OpenAlex2Pajek.R")
+
+unitsInfo <- function(IDs=NULL,units="works",select="id",trace=TRUE,cond=""){
+  Units <- paste0("https://api.openalex.org/",units) 
+  W <- NULL; ri <- 0; nj <- length(IDs)
+  while(TRUE) {
+    li <- ri+1; ri <- min(ri+50,nj)
+    if(li > ri) break
+    wID <- paste(IDs[li:ri],collapse="|")
+    Q <- list(filter=paste0("openalex:",wID,cond),select=select,per_page="200",page="1")
+    wd <- GET(Units,query=Q)
+    if(wd$status_code!=200) {cat("Error:",wd$status_code,"\n"); flush.console(); next}
+    wc <- fromJSON(rawToChar(wd$content))
+    df <- wc$results; nr <- nrow(df)
+    if(trace){cat("li =",li," ri =",ri," nr =",nr,"\n"); flush.console()}
+    if(nr>0){df$id <- getID(df$id); W <- rbind(W,df)}
+  }
+  return(W[order(W$id),])
+}
+
+SIDs <- trimws(read.csv("JJsources.dat",head=FALSE)$V1)
+selS <- "id,issn_l,country_code,type,is_oa,cited_by_count,works_count,display_name"
+RS <- unitsInfo(IDs=SIDs,units="sources",select=selS)
+write.csv2(RS,file="sourcesJJ100.csv")
+head(RS)
+```
+This results with a csv file: 
+```
+> write.csv2(RS,file="sourcesJJ100.csv")
+> head(RS)             id    issn_l country_code        type is_oa cited_by_count works_count 128 S100176667 1751-9020           GB     journal FALSE          41915        1740 29   S10288104 0046-2772           GB     journal FALSE         195625        3703 74   S10591207 0011-3921           US     journal FALSE          53642        2499 134 S106560479 0065-2601           US book series FALSE         203806         755 16  S106822843 0277-9536           GB     journal FALSE        1337113       20525 114 S107737141 0021-9916           US     journal FALSE         253354        5090                                   display_name 128                          Sociology Compass 29       European Journal of Social Psychology 74                           Current Sociology 134 Advances in experimental social psychology 16                   Social Science & Medicine 114                   Journal of Communication
+--
+```
